@@ -1,0 +1,117 @@
+import java.util.*;
+
+public class StockTrading {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String[] names = {"TATA", "RELIANCE", "INFY"};
+        double[] prices = {150.5, 250.0, 200.0};
+        int[] qty = new int[3];
+        double balance = 10000;
+
+        while (true) {
+            System.out.println("\n--- STOCK MARKET ---");
+            for (int i = 0; i < names.length; i++)
+                System.out.println((i+1) + ". " + names[i] + " - $" + prices[i]);
+            System.out.println("Balance: $" + balance);
+            System.out.println("\n1. Buy  2. Sell  3. View  4. Exit");
+            System.out.print("Choice: ");
+            int ch = sc.nextInt();
+            if (ch == 4) break;
+
+            if (ch == 3) {
+                System.out.println("\n--- PORTFOLIO ---");
+                for (int i = 0; i < names.length; i++)
+                    System.out.println(names[i] + ": " + qty[i] + " shares");
+                continue;
+            }
+
+            System.out.print("Enter stock number (1-3): ");
+            int s = sc.nextInt() - 1;
+            if (s < 0 || s >= names.length) { System.out.println("Invalid!"); continue; }
+            System.out.print("Enter quantity: ");
+            int q = sc.nextInt();
+
+            if (ch == 1) { // Buy
+                double cost = prices[s] * q;
+                if (cost <= balance) {
+                    balance -= cost;
+                    qty[s] += q;
+                    System.out.println("Bought " + q + " of " + names[s]);
+                } else System.out.println("Not enough balance!");
+            } 
+            else if (ch == 2) { // Sell
+                if (qty[s] >= q) {
+                    qty[s] -= q;
+                    balance += prices[s] * q;
+                    System.out.println("Sold " + q + " of " + names[s]);
+                } else System.out.println("Not enough shares!");
+            }
+        }
+
+        sc.close();
+        System.out.println("Goodbye!");
+    }
+}
+
+OUTPUT:
+
+--- STOCK MARKET ---
+1. TATA - $150.5
+2. RELIANCE - $250.0
+3. INFY - $200.0
+Balance: $10000.0
+
+1. Buy  2. Sell  3. View  4. Exit
+Choice: 1
+Enter stock number (1-3): 1
+Enter quantity: 20
+Bought 20 of TATA
+
+--- STOCK MARKET ---
+1. TATA - $150.5
+2. RELIANCE - $250.0
+3. INFY - $200.0
+Balance: $6990.0
+
+1. Buy  2. Sell  3. View  4. Exit
+Choice: 1
+Enter stock number (1-3): 2
+Enter quantity: 10
+Bought 10 of RELIANCE
+
+--- STOCK MARKET ---
+1. TATA - $150.5
+2. RELIANCE - $250.0
+3. INFY - $200.0
+Balance: $4490.0
+
+1. Buy  2. Sell  3. View  4. Exit
+Choice: 3
+
+--- PORTFOLIO ---
+TATA: 20 shares
+RELIANCE: 10 shares
+INFY: 0 shares
+Balance: $4490.0
+
+--- STOCK MARKET ---
+1. TATA - $150.5
+2. RELIANCE - $250.0
+3. INFY - $200.0
+Balance: $4490.0
+
+1. Buy  2. Sell  3. View  4. Exit
+Choice: 2
+Enter stock number (1-3): 1
+Enter quantity: 5
+Sold 5 of TATA
+
+--- STOCK MARKET ---
+1. TATA - $150.5
+2. RELIANCE - $250.0
+3. INFY - $200.0
+Balance: $5242.5
+
+1. Buy  2. Sell  3. View  4. Exit
+Choice: 4
+Goodbye!

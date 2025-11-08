@@ -1,0 +1,57 @@
+import java.util.*;
+
+public class Main {
+    static class Room { int no; String type; boolean booked; Room(int n,String t){no=n;type=t;booked=false;} }
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Room> rooms = new ArrayList<>();
+        rooms.add(new Room(101,"Standard")); rooms.add(new Room(102,"Deluxe")); rooms.add(new Room(103,"Suite"));
+        while(true){
+            System.out.println("\n1.Search 2.Book 3.Cancel 4.View 5.Exit");
+            int ch = sc.nextInt(); sc.nextLine();
+            if(ch==5) break;
+            else if(ch==1){ for(Room r:rooms) if(!r.booked) System.out.println(r.no+" - "+r.type); }
+            else if(ch==2){
+                System.out.print("Enter room no: "); int n = sc.nextInt(); sc.nextLine();
+                for(Room r:rooms) if(r.no==n && !r.booked){
+                    System.out.print("Name: "); String name = sc.nextLine();
+                    r.booked = true; System.out.println("Payment Done! " + name + " booked " + r.type + " room " + r.no);
+                }
+            }
+            else if(ch==3){
+                System.out.print("Enter room no to cancel: "); int n = sc.nextInt(); sc.nextLine();
+                for(Room r:rooms) if(r.no==n && r.booked){ r.booked=false; System.out.println("Booking cancelled."); }
+            }
+            else if(ch==4){ for(Room r:rooms) System.out.println(r.no+" - "+r.type+" : "+(r.booked?"Booked":"Free")); }
+            else System.out.println("Invalid choice.");
+        }
+        System.out.println("Goodbye!");
+        sc.close();
+    }
+}
+
+OUTPUT:
+
+1.Search 2.Book 3.Cancel 4.View 5.Exit
+1
+101 - Standard
+102 - Deluxe
+103 - Suite
+
+1.Search 2.Book 3.Cancel 4.View 5.Exit
+2
+Enter room no: 101
+Name: nandhi
+Payment Done! nandhi booked Standard room 101
+
+1.Search 2.Book 3.Cancel 4.View 5.Exit
+4
+101 - Standard : Booked
+102 - Deluxe : Free
+103 - Suite : Free
+
+1.Search 2.Book 3.Cancel 4.View 5.Exit
+5
+Goodbye!
+
+=== Code Execution Successful ===

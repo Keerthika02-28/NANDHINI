@@ -1,0 +1,56 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class StudentGradeTracker {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> grades = new ArrayList<>();
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print("Enter grade for student " + i + ": ");
+            grades.add(sc.nextInt());
+        }
+
+        int sum = 0;
+        int max = grades.get(0);
+        int min = grades.get(0);
+
+        for (int g : grades) {
+            sum += g;
+            if (g > max) max = g;
+            if (g < min) min = g;
+        }
+
+        double avg = (double) sum / n;
+
+        System.out.println("\n--- Grade Summary ---");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Student " + (i + 1) + ": " + grades.get(i));
+        }
+        System.out.println("Average Score: " + avg);
+        System.out.println("Highest Score: " + max);
+        System.out.println("Lowest Score: " + min);
+
+        sc.close();
+    }
+}
+
+
+OUTPUT:
+Enter number of students: 3
+Enter grade for student 1: 85
+Enter grade for student 2: 90
+Enter grade for student 3: 78
+
+--- Grade Summary ---
+Student 1: 85
+Student 2: 90
+Student 3: 78
+Average Score: 84.33333333333333
+Highest Score: 90
+Lowest Score: 78
+
+=== Code Execution Successful ===
